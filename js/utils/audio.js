@@ -1,5 +1,5 @@
 /* ==========================================================
-   audio.js — Efectos de sonido (acierto, error, victoria).
+   audio.js — Efectos de sonido (acierto, error, victoria, ficha).
    Respeta la preferencia `sonido` guardada en IndexedDB.
    Si un archivo no existe, no pasa nada: simplemente no suena.
    Exporta: init, unlock, play, setActivo, isActivo
@@ -12,52 +12,72 @@ import * as db from '../model/db.js';
 const RUTAS = {
   acierto:  'audio/acierto.wav',
   error:    'audio/error.wav',
-  victoria: 'audio/victoria.wav'
+  victoria: 'audio/victoria.wav',
+  ficha:    'audio/ficha.wav'
 };
 
-const audios = {};  // un elemento <audio> por sonido
-let activo = true;  // preferencia del usuario
+const ESPERA_MAXIMA_MS = 1500;
 
-// === API ===
+// === ESTADO ===
+const audios = {};
+const desbloqueando = new Set();
+let desbloqueado = false;
+let activo = true;
 
-/** Prepara los sonidos y lee la preferencia. Llamar al cargar la página del juego. */
-export async function init() {
-  for (const [nombre, ruta] of Object.entries(RUTAS)) {
-    const audio = new Audio(ruta);
-    audio.preload = 'auto';
-    audios[nombre] = audio;
-  }
-  try {
-    activo = await db.getUsuario('sonido', true);
-  } catch (error) {
-    activo = true; // si la base falla, el sonido queda activado
-  }
+for (const [nombre, ruta] of Object.entries(RUTAS)) {
+  const audio = new Audio(ruta);
+  audio.preload = 'auto';
+  audios[nombre] = audio;
+}
+
+// === DESBLOQUEO ===
+
+function unlockSonido(nombre) {
+  const audio = audios[nombre];
+  desbloqueando.add(nombre);
+  audio.muted = true;
+
+  const terminar = () => {
+    if (!desbloqueando.delete(nombre)) return;
+    audio.pause();
+    audio.currentTime = 0;
+    audio.muted = false;
+  };
+
+  const respaldo = setTimeout(terminar, ESPERA_MAXIMA_MS);
+  Promise.resolve(audio.play())
+    .then(terminar)
+    .catch(terminar)
+    .finally(() => clearTimeout(respaldo));
 }
 
 /**
- * Desbloquea los sonidos. iOS solo deja reproducir un audio si antes se tocó
- * algo en pantalla, y la victoria suena sin que el usuario toque nada.
- * Llamar dentro de un clic (por ejemplo, el botón "Empezar").
+ * Desbloquea los sonidos dentro del primer clic o toque.
+ * Solo actúa la primera vez; las siguientes llamadas no hacen nada.
  */
 export function unlock() {
-  for (const audio of Object.values(audios)) {
-    audio.muted = true;
-    audio.play()
-      .then(() => {
-        audio.pause();
-        audio.currentTime = 0;
-        audio.muted = false;
-      })
-      .catch(() => { audio.muted = false; });
+  if (desbloqueado) return;
+  desbloqueado = true;
+  for (const nombre of Object.keys(audios)) unlockSonido(nombre);
+}
+
+// === API ===
+
+/** Lee la preferencia de sonido. Llamar al cargar la página. */
+export async function init() {
+  try {
+    activo = await db.getUsuario('sonido', true);
+  } catch (error) {
+    activo = true;
   }
 }
 
-/** Reproduce un sonido ('acierto', 'error' o 'victoria') desde el principio. */
+/** Reproduce un sonido desde el principio. */
 export function play(nombre) {
   const audio = audios[nombre];
-  if (!activo || !audio) return;
+  if (!activo || !audio || desbloqueando.has(nombre)) return;
   audio.currentTime = 0;
-  audio.play().catch(() => {}); // sin archivo o sin permiso: se ignora
+  audio.play().catch(() => {});
 }
 
 /** Activa o desactiva el sonido y lo guarda. */

@@ -7,15 +7,16 @@ import * as dom from './dom.js';
 
 // === CONFIGURACIÓN ===
 
-// Mantener en false durante el desarrollo (el SW guardaría en caché versiones viejas).
-// Cambiar a true en la fase 8, cuando exista sw.js y se publique en GitHub Pages.
-const REGISTRAR_SW = false;
+// Permite probar el service worker en localhost sin modificar la aplicación.
+// Cambia a false si prefieres desarrollar sin caché de la PWA.
+const FORZAR_SW = true;
+const ES_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 // === SERVICE WORKER ===
 
 /** Registra ./sw.js (ruta relativa) cuando la página terminó de cargar. */
 export function registerSW() {
-  if (!REGISTRAR_SW || !('serviceWorker' in navigator)) return;
+  if ((ES_LOCAL && !FORZAR_SW) || !('serviceWorker' in navigator)) return;
 
   const registrar = () => {
     navigator.serviceWorker

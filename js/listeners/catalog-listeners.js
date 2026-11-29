@@ -5,6 +5,7 @@
    ========================================================== */
 
 import * as dom from '../utils/dom.js';
+import * as audio from '../utils/audio.js';
 import * as catalogVm from '../viewmodel/catalog-vm.js';
 import * as catalogView from '../view/catalog-view.js';
 
@@ -28,6 +29,7 @@ async function handleFiltro(habitat) {
 
 /** Abre la ficha de la especie tocada. */
 async function handleAbrir(id) {
+  audio.play('ficha');
   try {
     const ficha = await catalogVm.openFicha(id);
     if (!ficha) return;

@@ -7,6 +7,7 @@
 import * as navbar from '../utils/navbar.js';
 import * as pwa from '../utils/pwa.js';
 import * as db from '../model/db.js';
+import * as audio from '../utils/audio.js';
 import * as catalogListeners from '../listeners/catalog-listeners.js';
 import * as catalogView from '../view/catalog-view.js';
 
@@ -16,6 +17,7 @@ async function main() {
 
   try {
     await db.init();
+    await audio.init();
     await catalogListeners.init();
   } catch (error) {
     console.error('Error al iniciar el catálogo:', error);
