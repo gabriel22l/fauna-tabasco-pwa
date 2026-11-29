@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/pages/examen.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado-pagina">
+      <h1>Examen</h1>
+      <p>10 preguntas de opción múltiple. Apruebas con 70 % o más.</p>
+    </header>
+
+    <!-- 1. Inicio e historial -->
+    <section class="js-examen-inicio">
+      <div class="panel resultado">
+        <p>Repasa las fichas antes de empezar si lo necesitas.</p>
+        <button class="btn btn--primario js-comenzar" type="button">Comenzar examen</button>
+      </div>
+      <div class="seccion" style="margin-top: var(--esp-3)">
+        <h2>Tus intentos</h2>
+        <ul class="historial js-historial">
+          <li><span>Aún no has hecho el examen.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Pregunta en curso -->
+    <section class="panel js-examen-pregunta" hidden>
+      <div class="examen__progreso">
+        <span>Pregunta <span class="js-numero">1</span> de 10</span>
+      </div>
+      <div class="barra" aria-hidden="true"><div class="barra__relleno js-barra"></div></div>
+      <img class="foto js-foto" src="" alt="" hidden>
+      <h2 class="examen__enunciado js-enunciado">Enunciado de la pregunta</h2>
+      <div class="examen__opciones js-opciones">
+        <button class="btn" type="button" aria-pressed="false">Opción de muestra</button>
+        <button class="btn" type="button" aria-pressed="false">Opción de muestra</button>
+        <button class="btn" type="button" aria-pressed="false">Opción de muestra</button>
+      </div>
+      <button class="btn btn--primario js-siguiente" type="button" disabled>Siguiente</button>
+    </section>
+
+    <!-- 3. Resultado y repaso -->
+    <section class="js-examen-resultado" hidden>
+      <div class="panel resultado">
+        <h2 class="js-veredicto">Resultado</h2>
+        <p class="resultado__numero js-calificacion">0 %</p>
+        <button class="btn btn--primario js-reintentar" type="button">Intentar de nuevo</button>
+      </div>
+      <div class="seccion" style="margin-top: var(--esp-3)">
+        <h2>Repaso de las que fallaste</h2>
+        <ul class="repaso js-repaso"></ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

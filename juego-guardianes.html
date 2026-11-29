@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardianes del Hábitat · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/games/guardianes.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado-pagina">
+      <h1>Guardianes del Hábitat</h1>
+      <p>¿Dónde vive este animal? Elige su hábitat principal.</p>
+      <a href="juega.html">Volver a los juegos</a>
+    </header>
+
+    <div class="zona-juego">
+      <div class="estado-juego" aria-live="off">
+        <span>Tiempo: <span class="js-tiempo">60</span> s</span>
+        <span>Animal <span class="js-animal">1</span>/8</span>
+        <span>Puntos: <span class="js-puntos">0</span></span>
+      </div>
+
+      <!-- Pantalla de inicio -->
+      <div class="panel resultado js-inicio">
+        <p>Clasifica los 8 animales antes de que se acaben los 60 segundos. Cada acierto suma 10 puntos (máximo 80).</p>
+        <button class="btn btn--primario js-empezar" type="button">Empezar</button>
+      </div>
+
+      <!-- Partida: guardianes.js pone la foto en .js-foto -->
+      <div class="js-partida" hidden>
+        <img class="foto js-foto" src="" alt="">
+        <p class="animal-nombre js-nombre"></p>
+        <div class="habitats">
+          <button class="btn js-habitat" type="button" data-habitat="selva">Selva</button>
+          <button class="btn js-habitat" type="button" data-habitat="pantano">Pantano</button>
+          <button class="btn js-habitat" type="button" data-habitat="rio">Río</button>
+        </div>
+      </div>
+
+      <!-- Resultado final -->
+      <div class="panel resultado js-final" hidden>
+        <h2 class="js-titulo-final">¡Terminaste!</h2>
+        <p class="resultado__numero js-puntos-final">0</p>
+        <p class="js-mejor"></p>
+        <button class="btn btn--primario js-reiniciar" type="button">Jugar otra vez</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

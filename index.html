@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/pages/inicio.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <!-- Bienvenida: la primera vez se pide el nombre (lo maneja inicio.js) -->
+    <section class="inicio__saludo">
+      <h1 class="js-saludo">¡Hola!</h1>
+      <p>Conoce a los animales de Tabasco, juega y pon a prueba lo que aprendiste.</p>
+
+      <form class="inicio__nombre js-form-nombre" autocomplete="off">
+        <div class="campo">
+          <label for="nombre">¿Cómo te llamas?</label>
+          <input id="nombre" name="nombre" type="text" maxlength="30" required>
+        </div>
+        <button class="btn btn--primario" type="submit">Guardar</button>
+      </form>
+      <button class="btn btn--enlace js-cambiar-nombre" type="button" hidden>Cambiar nombre</button>
+    </section>
+
+    <!-- Tarjeta de progreso (recortable) -->
+    <section class="seccion">
+      <h2>Tu progreso</h2>
+      <div class="panel progreso js-progreso">
+        <div class="progreso__fila"><span>Fichas vistas</span><strong class="js-fichas">0/8</strong></div>
+        <div class="barra" aria-hidden="true"><div class="barra__relleno js-barra"></div></div>
+        <div class="progreso__fila"><span>Mejor en Guardianes del Hábitat</span><strong class="js-mejor" data-juego="guardianes">Sin jugar</strong></div>
+        <div class="progreso__fila"><span>Mejor en ¿Quién soy?</span><strong class="js-mejor" data-juego="quien-soy">Sin jugar</strong></div>
+        <div class="progreso__fila"><span>Mejor en Memorama, nivel 1</span><strong class="js-mejor" data-juego="memorama-1">Sin jugar</strong></div>
+        <div class="progreso__fila"><span>Mejor en Memorama, nivel 2</span><strong class="js-mejor" data-juego="memorama-2">Sin jugar</strong></div>
+        <div class="progreso__fila"><span>Último examen</span><strong class="js-ultimo-examen">Sin intentos</strong></div>
+      </div>
+    </section>
+
+    <!-- Accesos a las secciones -->
+    <section class="seccion">
+      <h2>¿Qué quieres hacer?</h2>
+      <div class="cuadricula">
+        <a class="tarjeta acceso" href="aprende.html">
+          <h3>Aprende</h3>
+          <p>Fichas de 8 especies con su hábitat, dieta y estado de conservación.</p>
+        </a>
+        <a class="tarjeta acceso" href="juega.html">
+          <h3>Juega</h3>
+          <p>Tres juegos para practicar lo que viste en las fichas.</p>
+        </a>
+        <a class="tarjeta acceso" href="examen.html">
+          <h3>Examen</h3>
+          <p>10 preguntas. Apruebas con 70 % o más.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Instalación (los maneja utils/pwa.js; nacen ocultos) -->
+    <section class="seccion">
+      <button class="btn btn--primario js-instalar" type="button" hidden>Instalar app</button>
+      <p class="aviso js-aviso-ios" hidden>Para instalar en iPhone o iPad: toca Compartir y luego «Agregar a pantalla de inicio».</p>
+    </section>
+  </main>
+</body>
+</html>

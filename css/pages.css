@@ -1,0 +1,130 @@
+/* ==========================================================
+   pages.css — Estilos propios de cada página
+   ========================================================== */
+
+/* === INICIO === */
+.inicio__saludo { display: flex; flex-direction: column; gap: var(--esp-1); margin-bottom: var(--esp-3); }
+.inicio__nombre { display: flex; flex-wrap: wrap; gap: var(--esp-1); align-items: flex-end; }
+.inicio__nombre .campo { margin-bottom: 0; flex: 1 1 200px; }
+
+.progreso { display: grid; gap: .5rem; }
+.progreso__fila { display: flex; justify-content: space-between; gap: var(--esp-1); }
+.progreso__fila strong { color: var(--verde); }
+
+/* Barra de progreso de fichas vistas */
+.barra { height: 10px; border-radius: 999px; background: #e3ddc9; overflow: hidden; }
+.barra__relleno { height: 100%; width: 0; background: var(--verde); }
+
+/* === BARRA DE ESTADO DE LOS JUEGOS (tiempo, puntos, ronda...) === */
+.estado-juego {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-1);
+  margin-bottom: var(--esp-2);
+  padding: var(--esp-1) var(--esp-2);
+  background: var(--verde);
+  color: var(--crema);
+  border-radius: var(--radio);
+  font-weight: 700;
+}
+
+.zona-juego { max-width: 560px; margin-inline: auto; }
+.zona-juego .foto { border-radius: var(--radio); margin-bottom: var(--esp-2); }
+
+/* === GUARDIANES DEL HÁBITAT === */
+.habitats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-1); }
+.habitats .btn { min-height: 56px; }
+.animal-nombre {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: var(--esp-2);
+}
+
+/* Destello de respuesta (verde = correcto, rojo = error) */
+.habitats .btn.acierto { background: var(--verde); border-color: var(--verde); color: var(--crema); }
+.habitats .btn.error { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+
+/* === ¿QUIÉN SOY? === */
+.pistas { list-style: none; padding: 0; display: grid; gap: .5rem; margin-bottom: var(--esp-2); }
+.pistas li { padding: .6rem .8rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.pistas strong { color: var(--verde); }
+
+.opciones-foto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-1); margin-bottom: var(--esp-2); }
+.opciones-foto button { padding: 0; border: 2px solid var(--borde); border-radius: var(--radio); background: var(--blanco); overflow: hidden; }
+.opciones-foto button:hover { border-color: var(--verde); }
+
+.valor-ronda { text-align: center; font-weight: 700; color: var(--verde); margin-bottom: var(--esp-1); }
+.pistas + .btn { margin-bottom: var(--esp-2); }
+
+.opcion__nombre { display: block; padding: .4rem; text-align: center; font-weight: 700; font-size: .9rem; color: var(--texto); }
+
+/* Resultado de la ronda (además del color se agrega ✓ o ✗ al nombre) */
+.opciones-foto button.acierto { border-color: var(--verde); box-shadow: 0 0 0 3px var(--verde); }
+.opciones-foto button.error { border-color: var(--rojo); box-shadow: 0 0 0 3px var(--rojo); }
+
+/* === MEMORAMA === */
+.memorama__niveles { display: flex; gap: var(--esp-1); margin-bottom: var(--esp-2); }
+
+/* 12 cartas: 3 columnas en móvil, 4 en pantallas mayores */
+.tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-1); margin-bottom: var(--esp-2); }
+@media (min-width: 768px) { .tablero { grid-template-columns: repeat(4, 1fr); } }
+
+.carta { width: 100%; perspective: 600px; aspect-ratio: 1; border: 0; background: none; padding: 0; }
+.carta__interior {
+  display: block;
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .4s;
+}
+.carta.volteada .carta__interior { transform: rotateY(180deg); }
+.carta.encontrada .carta__interior { transform: rotateY(180deg); opacity: .6; }
+
+.carta__cara {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: .4rem; text-align: center; font-weight: 700; font-size: .85rem;
+  border-radius: var(--radio);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.carta__cara--atras { background: var(--verde); color: var(--ambar); font-size: 1.6rem; }
+.carta__cara--frente { background: var(--blanco); border: 2px solid var(--verde); transform: rotateY(180deg); color: var(--texto); }
+.carta__cara--foto { padding: 0; }
+
+/* Foto de la carta (llena toda la cara; si falta, recuadro verde con el nombre) */
+.carta__foto {
+  width: 100%; height: 100%; object-fit: cover;
+  background: linear-gradient(135deg, #2c6a50, var(--verde-oscuro));
+}
+img.carta__foto { display: block; }
+span.carta__foto { display: flex; align-items: center; justify-content: center; padding: .4rem; text-align: center; font-weight: 700; color: var(--crema); }
+
+/* Nivel 2 (dieta): cartas más altas y letra menor para que quepa el texto */
+.tablero--dieta .carta { aspect-ratio: 3 / 4; }
+.tablero--dieta .carta__cara--frente { font-size: .72rem; }
+@media (min-width: 768px) { .tablero--dieta .carta__cara--frente { font-size: .85rem; } }
+
+/* === RESULTADOS (juegos y examen) === */
+.resultado { text-align: center; display: grid; gap: var(--esp-2); }
+.resultado__numero { font-size: 2.5rem; font-weight: 800; color: var(--verde); }
+
+/* === EXAMEN === */
+.examen__progreso { display: flex; justify-content: space-between; margin-bottom: var(--esp-1); font-weight: 700; }
+.examen__enunciado { margin-block: var(--esp-2); font-size: 1.15rem; }
+.examen__opciones { display: grid; gap: var(--esp-1); margin-bottom: var(--esp-2); }
+.examen__opciones .btn { justify-content: flex-start; text-align: left; }
+.examen__opciones .btn[aria-pressed="true"] { background: var(--verde); color: var(--crema); }
+
+.repaso, .historial { list-style: none; padding: 0; display: grid; gap: var(--esp-1); }
+.repaso li, .historial li { padding: .6rem .8rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
+.historial li { display: flex; justify-content: space-between; gap: var(--esp-1); }
+.aprobado { color: var(--verde); font-weight: 700; }
+.reprobado { color: var(--rojo); font-weight: 700; }
+
+/* === MOVIMIENTO REDUCIDO === */
+@media (prefers-reduced-motion: reduce) {
+  .carta__interior, .btn { transition: none; }
+}

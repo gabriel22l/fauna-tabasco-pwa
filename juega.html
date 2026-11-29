@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juega · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/pages/juega.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado-pagina">
+      <h1>Juega</h1>
+      <p>Elige un juego. Se guarda tu mejor puntaje.</p>
+    </header>
+
+    <div class="cuadricula">
+      <a class="tarjeta acceso" href="juego-guardianes.html">
+        <h2 class="tarjeta__titulo">Guardianes del Hábitat</h2>
+        <p>Manda cada animal a su hábitat antes de que se acaben los 60 segundos.</p>
+        <span class="acceso__dato js-puntaje" data-juego="guardianes">Sin jugar</span>
+      </a>
+      <a class="tarjeta acceso" href="juego-quien-soy.html">
+        <h2 class="tarjeta__titulo">¿Quién soy?</h2>
+        <p>Descubre el animal con pistas. Mientras menos uses, más puntos ganas.</p>
+        <span class="acceso__dato js-puntaje" data-juego="quien-soy">Sin jugar</span>
+      </a>
+      <a class="tarjeta acceso" href="juego-memorama.html">
+        <h2 class="tarjeta__titulo">Memorama</h2>
+        <p>Une cada foto con su nombre y, después, con su dieta.</p>
+        <span class="acceso__dato js-puntaje" data-juego="memorama-1">Sin jugar</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

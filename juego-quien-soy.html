@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Quién soy? · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/games/quien-soy.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado-pagina">
+      <h1>¿Quién soy?</h1>
+      <p>Lee las pistas y elige la foto correcta. Con menos pistas ganas más puntos.</p>
+      <a href="juega.html">Volver a los juegos</a>
+    </header>
+
+    <div class="zona-juego">
+      <div class="estado-juego">
+        <span>Ronda <span class="js-ronda">1</span> de 8</span>
+        <span>Puntos: <span class="js-puntos">0</span></span>
+      </div>
+
+      <div class="panel resultado js-inicio">
+        <p>8 rondas, una por animal. Máximo 32 puntos.</p>
+        <button class="btn btn--primario js-empezar" type="button">Empezar</button>
+      </div>
+
+      <div class="js-partida" hidden>
+        <p class="valor-ronda">Esta ronda vale <span class="js-valor">4</span> puntos</p>
+
+        <!-- Las pistas aparecen una a una: dieta, hábitat, dato curioso y estado de conservación -->
+        <ul class="pistas js-pistas" aria-live="polite"></ul>
+        <button class="btn js-otra-pista" type="button">Ver otra pista</button>
+
+        <h2 class="sr-only">Elige la foto</h2>
+        <div class="opciones-foto js-opciones"></div>
+      </div>
+
+      <div class="panel resultado js-final" hidden>
+        <h2>¡Terminaste!</h2>
+        <p class="resultado__numero js-puntos-final">0</p>
+        <p class="js-mejor"></p>
+        <button class="btn btn--primario js-reiniciar" type="button">Jugar otra vez</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

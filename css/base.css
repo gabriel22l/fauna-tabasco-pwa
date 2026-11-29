@@ -1,0 +1,144 @@
+/* ==========================================================
+   base.css — Variables, reset, tipografía, layout y barra de navegación
+   ========================================================== */
+
+/* === VARIABLES === */
+:root {
+  --verde: #1F4D3A;
+  --verde-oscuro: #163a2b;
+  --crema: #F4F1E8;
+  --ambar: #E09F3E;
+  --texto: #23302A;
+  --texto-suave: #5b6760;
+  --blanco: #ffffff;
+  --borde: #d8d2bf;
+
+  /* Estados de conservación (NOM-059) */
+  --rojo: #b3372e;
+  --naranja: #d9731a;
+  --amarillo: #e6c133;
+
+  --radio: 6px;
+  --sombra: 0 1px 3px rgba(31, 77, 58, .18);
+  --ancho-max: 1100px;
+  --navbar-alto: 64px;
+
+  --esp-1: .5rem;
+  --esp-2: 1rem;
+  --esp-3: 1.5rem;
+  --esp-4: 2.5rem;
+
+  --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+img { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* === TIPOGRAFÍA Y PÁGINA === */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--fuente);
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--crema);
+  /* Espacio para la barra inferior fija en móvil */
+  padding-bottom: calc(var(--navbar-alto) + env(safe-area-inset-bottom, 0px));
+  min-height: 100vh;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; color: var(--verde); }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+
+a { color: var(--verde); }
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* === LAYOUT === */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding: var(--esp-3) var(--esp-2);
+}
+
+.encabezado-pagina { margin-bottom: var(--esp-3); }
+.encabezado-pagina p { color: var(--texto-suave); margin-top: .25rem; }
+
+.seccion { margin-bottom: var(--esp-3); }
+.seccion > h2 { margin-bottom: var(--esp-1); }
+
+/* === BARRA DE NAVEGACIÓN (la inyecta utils/navbar.js) === */
+.navbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  display: flex;
+  background: var(--verde);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, .25);
+}
+
+.navbar__enlace {
+  flex: 1;
+  min-height: var(--navbar-alto);
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: .78rem;
+  text-decoration: none;
+  color: var(--crema);
+}
+
+.navbar__enlace svg { width: 24px; height: 24px; }
+
+.navbar__enlace[aria-current="page"] {
+  color: var(--ambar);
+  font-weight: 700;
+}
+
+/* Tablet y superior: barra arriba */
+@media (min-width: 768px) {
+  body { padding-bottom: 0; }
+
+  .navbar {
+    position: sticky;
+    top: 0; bottom: auto;
+    justify-content: center;
+    gap: var(--esp-2);
+    padding-bottom: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  }
+
+  .navbar__enlace {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: .5rem;
+    min-height: 52px;
+    padding: 0 var(--esp-2);
+    font-size: .95rem;
+  }
+
+  h1 { font-size: 2rem; }
+  .contenedor { padding: var(--esp-4) var(--esp-3); }
+}

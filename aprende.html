@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprende · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/pages/catalogo.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado-pagina">
+      <h1>Aprende</h1>
+      <p>Filtra por hábitat y toca una tarjeta para ver su ficha.</p>
+    </header>
+
+    <!-- Filtros por hábitat: catalog-listeners.js lee data-habitat -->
+    <div class="filtros" role="group" aria-label="Filtrar por hábitat">
+      <button class="filtro js-filtro" type="button" data-habitat="todos" aria-pressed="true">Todos</button>
+      <button class="filtro js-filtro" type="button" data-habitat="selva" aria-pressed="false">Selva</button>
+      <button class="filtro js-filtro" type="button" data-habitat="pantano" aria-pressed="false">Pantano</button>
+      <button class="filtro js-filtro" type="button" data-habitat="rio" aria-pressed="false">Río</button>
+    </div>
+
+    <div class="cuadricula js-catalogo"></div>
+
+    <!-- Ficha de la especie (modal nativo) -->
+    <dialog class="modal js-modal" aria-labelledby="ficha-titulo">
+      <img class="foto js-ficha-foto" src="" alt="">
+      <div class="modal__cuerpo">
+        <h2 id="ficha-titulo" class="js-ficha-nombre">Nombre</h2>
+        <span class="tarjeta__cientifico js-ficha-cientifico">Nombre científico</span>
+        <span class="etiqueta js-ficha-estado">Estado</span>
+        <dl class="modal__datos">
+          <div><dt>Hábitat principal</dt><dd class="js-ficha-habitat"></dd></div>
+          <div><dt>Dieta</dt><dd class="js-ficha-dieta"></dd></div>
+          <div><dt>Dato curioso</dt><dd class="js-ficha-curioso"></dd></div>
+        </dl>
+        <p class="modal__credito js-ficha-credito"></p>
+        <button class="btn btn--primario modal__cerrar js-cerrar-ficha" type="button">Cerrar</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

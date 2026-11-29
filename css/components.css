@@ -1,0 +1,158 @@
+/* ==========================================================
+   components.css — Botones, tarjetas, etiquetas, filtros y modal
+   ========================================================== */
+
+/* === BOTONES === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .5rem 1.1rem;
+  border: 2px solid var(--verde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: #e9efe9; }
+
+/* Acción principal: el único uso del acento ámbar */
+.btn--primario { background: var(--ambar); border-color: var(--ambar); color: #2a1d05; }
+.btn--primario:hover { background: #cf8e2f; }
+
+.btn--enlace {
+  border: 0; background: none; min-height: 44px;
+  font-weight: 400; text-decoration: underline; padding-inline: .25rem;
+}
+
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* === FILTROS === */
+.filtros { display: flex; flex-wrap: wrap; gap: var(--esp-1); margin-bottom: var(--esp-3); }
+
+.filtro {
+  min-height: 44px;
+  padding: .4rem 1rem;
+  border: 2px solid var(--verde);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--verde);
+  font-weight: 600;
+}
+.filtro[aria-pressed="true"] { background: var(--verde); color: var(--crema); }
+
+/* === CUADRÍCULA DE TARJETAS === */
+.cuadricula {
+  display: grid;
+  gap: var(--esp-2);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+@media (min-width: 768px) {
+  .cuadricula { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* === TARJETA === */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta__cuerpo { padding: .75rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.tarjeta__titulo { font-size: 1rem; }
+.tarjeta__cientifico { font-style: italic; font-size: .875rem; color: var(--texto-suave); }
+
+/* Tarjeta que es un botón (catálogo) o enlace (accesos) */
+button.tarjeta, a.tarjeta {
+  text-align: left; padding: 0; color: inherit; text-decoration: none; width: 100%;
+}
+button.tarjeta:hover, a.tarjeta:hover { border-color: var(--verde); }
+
+/* Foto 4:3. Mientras no haya imágenes reales se ve un fondo verde */
+.foto {
+  display: block;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  background: linear-gradient(135deg, #2c6a50, var(--verde-oscuro));
+}
+
+/* Tarjetas de acceso (inicio y menú de juegos) */
+.acceso { padding: var(--esp-2); display: flex; flex-direction: column; gap: .35rem; }
+.acceso p { color: var(--texto-suave); font-size: .95rem; }
+.acceso__dato { margin-top: auto; padding-top: .5rem; font-size: .9rem; font-weight: 600; color: var(--verde); }
+
+/* Panel genérico (progreso, resultados, historial) */
+.panel {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--esp-2);
+  box-shadow: var(--sombra);
+}
+
+/* Título de la tarjeta (es un <span> porque está dentro de un <button>) */
+.tarjeta__titulo { font-weight: 700; color: var(--verde); }
+
+/* === ETIQUETAS DE CONSERVACIÓN === */
+.etiqueta {
+  align-self: flex-start;
+  display: inline-block;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.etiqueta--rojo { background: var(--rojo); color: #fff; }
+.etiqueta--naranja { background: var(--naranja); color: #1d1100; }
+.etiqueta--amarillo { background: var(--amarillo); color: #2a2200; }
+
+/* === MODAL (ficha de especie) === */
+.modal {
+  width: min(92vw, 520px);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--texto);
+  overflow: auto;
+}
+.modal::backdrop { background: rgba(10, 25, 18, .6); }
+
+.modal__cuerpo { padding: var(--esp-2); display: flex; flex-direction: column; gap: var(--esp-1); }
+.modal__datos { display: grid; gap: .6rem; margin-block: var(--esp-1); }
+.modal__datos dt { font-weight: 700; color: var(--verde); }
+.modal__datos dd { margin: 0; }
+.modal__credito { font-size: .75rem; color: var(--texto-suave); }
+.modal__cerrar { align-self: flex-end; }
+
+/* === FORMULARIOS === */
+.campo { display: flex; flex-direction: column; gap: .25rem; margin-bottom: var(--esp-2); }
+.campo label { font-weight: 600; }
+.campo input {
+  min-height: 44px;
+  padding: .4rem .7rem;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+}
+
+/* === MENSAJES === */
+.aviso {
+  padding: var(--esp-1) var(--esp-2);
+  border-left: 4px solid var(--ambar);
+  background: #fbf2de;
+  border-radius: var(--radio);
+  font-size: .95rem;
+}

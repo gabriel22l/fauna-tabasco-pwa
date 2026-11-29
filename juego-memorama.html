@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memorama · Fauna de Tabasco</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Punto de entrada de la página (módulo ES6). La barra de navegación la inyecta navbar.js -->
+  <script type="module" src="js/games/memorama.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado-pagina">
+      <h1>Memorama</h1>
+      <p>Encuentra las 6 parejas con el menor número de fallos.</p>
+      <a href="juega.html">Volver a los juegos</a>
+    </header>
+
+    <div class="zona-juego">
+      <!-- Nivel 1: foto con nombre. Nivel 2: foto con dieta (recortable) -->
+      <div class="memorama__niveles" role="group" aria-label="Nivel">
+        <button class="filtro js-nivel" type="button" data-nivel="1" aria-pressed="true">Nivel 1: nombre</button>
+        <button class="filtro js-nivel" type="button" data-nivel="2" aria-pressed="false">Nivel 2: dieta</button>
+      </div>
+
+      <div class="estado-juego">
+        <span>Fallos: <span class="js-fallos">0</span></span>
+        <span>Parejas: <span class="js-parejas">0</span>/6</span>
+      </div>
+
+      <!-- memorama.js genera las 12 cartas. Las 4 de abajo son de muestra -->
+      <div class="tablero js-tablero">
+      </div>
+
+      <div class="panel resultado js-final" hidden>
+        <h2>¡Terminaste!</h2>
+        <p class="resultado__numero js-puntos-final">0</p>
+        <p class="js-mejor"></p>
+        <button class="btn btn--primario js-reiniciar" type="button">Jugar otra vez</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
