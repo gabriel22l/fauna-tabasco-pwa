@@ -118,6 +118,17 @@ span.carta__foto { display: flex; align-items: center; justify-content: center; 
 .examen__opciones .btn { justify-content: flex-start; text-align: left; }
 .examen__opciones .btn[aria-pressed="true"] { background: var(--verde); color: var(--crema); }
 
+.examen__foto { max-width: 420px; margin-bottom: var(--esp-2); }
+.examen__foto:empty { display: none; }
+.examen__foto .foto { border-radius: var(--radio); }
+
+.examen__historial, .examen__repaso { margin-top: var(--esp-3); }
+.examen__acciones { display: flex; flex-wrap: wrap; gap: var(--esp-1); justify-content: center; }
+
+.repaso p { margin-top: .25rem; }
+.repaso__tuya { color: var(--rojo); }
+.repaso__correcta { color: var(--verde); font-weight: 700; }
+
 .repaso, .historial { list-style: none; padding: 0; display: grid; gap: var(--esp-1); }
 .repaso li, .historial li { padding: .6rem .8rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); }
 .historial li { display: flex; justify-content: space-between; gap: var(--esp-1); }

@@ -71,6 +71,9 @@ a { color: var(--verde); }
 
 [hidden] { display: none !important; }
 
+/* Elementos que reciben el foco por código (títulos): sin recuadro */
+[tabindex="-1"]:focus { outline: none; }
+
 /* === LAYOUT === */
 .contenedor {
   width: 100%;

@@ -25,38 +25,37 @@
         <p>Repasa las fichas antes de empezar si lo necesitas.</p>
         <button class="btn btn--primario js-comenzar" type="button">Comenzar examen</button>
       </div>
-      <div class="seccion" style="margin-top: var(--esp-3)">
+      <div class="seccion examen__historial">
         <h2>Tus intentos</h2>
-        <ul class="historial js-historial">
-          <li><span>Aún no has hecho el examen.</span></li>
-        </ul>
+        <ul class="historial js-historial" aria-live="polite"></ul>
       </div>
     </section>
 
     <!-- 2. Pregunta en curso -->
     <section class="panel js-examen-pregunta" hidden>
       <div class="examen__progreso">
-        <span>Pregunta <span class="js-numero">1</span> de 10</span>
+        <span>Pregunta <span class="js-numero">1</span> de <span class="js-total">10</span></span>
       </div>
       <div class="barra" aria-hidden="true"><div class="barra__relleno js-barra"></div></div>
-      <img class="foto js-foto" src="" alt="" hidden>
-      <h2 class="examen__enunciado js-enunciado">Enunciado de la pregunta</h2>
-      <div class="examen__opciones js-opciones">
-        <button class="btn" type="button" aria-pressed="false">Opción de muestra</button>
-        <button class="btn" type="button" aria-pressed="false">Opción de muestra</button>
-        <button class="btn" type="button" aria-pressed="false">Opción de muestra</button>
-      </div>
+      <div class="examen__foto js-foto-contenedor"></div>
+      <h2 class="examen__enunciado js-enunciado" tabindex="-1"></h2>
+      <div class="examen__opciones js-opciones"></div>
       <button class="btn btn--primario js-siguiente" type="button" disabled>Siguiente</button>
     </section>
 
     <!-- 3. Resultado y repaso -->
     <section class="js-examen-resultado" hidden>
       <div class="panel resultado">
-        <h2 class="js-veredicto">Resultado</h2>
+        <h2 class="js-veredicto" tabindex="-1">Resultado</h2>
         <p class="resultado__numero js-calificacion">0 %</p>
-        <button class="btn btn--primario js-reintentar" type="button">Intentar de nuevo</button>
+        <p class="js-detalle"></p>
+        <p class="aviso js-aviso-guardado" hidden>No se pudo guardar este intento en tu historial.</p>
+        <div class="examen__acciones">
+          <button class="btn btn--primario js-reintentar" type="button">Intentar de nuevo</button>
+          <button class="btn js-ver-intentos" type="button">Ver mis intentos</button>
+        </div>
       </div>
-      <div class="seccion" style="margin-top: var(--esp-3)">
+      <div class="seccion examen__repaso">
         <h2>Repaso de las que fallaste</h2>
         <ul class="repaso js-repaso"></ul>
       </div>
