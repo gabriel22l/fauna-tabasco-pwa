@@ -24,8 +24,6 @@ export const ESTADOS = {
 export const DATA_VERSION = 1;
 
 // === ESPECIES (8 registros) ===
-// Las fotos aún son placeholders: el nombre del archivo ya es el definitivo.
-// Pendiente: completar imagenAlt y creditoImagen cuando tengas las fotos reales.
 export const ESPECIES = [
   {
     id: 'nutria-de-rio',
