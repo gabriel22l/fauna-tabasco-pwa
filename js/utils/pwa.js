@@ -8,8 +8,7 @@ import * as dom from './dom.js';
 // === CONFIGURACIÓN ===
 
 // Permite probar el service worker en localhost sin modificar la aplicación.
-// Cambia a false si prefieres desarrollar sin caché de la PWA.
-const FORZAR_SW = true;
+const FORZAR_SW = false;
 const ES_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 // === SERVICE WORKER ===

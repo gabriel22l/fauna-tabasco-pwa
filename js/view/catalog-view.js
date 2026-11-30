@@ -77,7 +77,6 @@ export function renderFicha(ficha) {
   dom.setText(dom.$('.js-ficha-habitat'), ficha.habitat);
   dom.setText(dom.$('.js-ficha-dieta'), ficha.dieta);
   dom.setText(dom.$('.js-ficha-curioso'), ficha.datoCurioso);
-  dom.setText(dom.$('.js-ficha-credito'), `Foto: ${ficha.credito}`);
 }
 
 /** Abre la ficha como modal (si ya estaba abierta no hace nada). */

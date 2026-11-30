@@ -54,6 +54,7 @@
 @media (min-width: 768px) {
   .cuadricula { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 }
+.cuadricula--accesos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
 
 /* === TARJETA === */
 .tarjeta {
@@ -86,9 +87,24 @@ button.tarjeta:hover, a.tarjeta:hover { border-color: var(--verde); }
 }
 
 /* Tarjetas de acceso (inicio y menú de juegos) */
-.acceso { padding: var(--esp-2); display: flex; flex-direction: column; gap: .35rem; }
-.acceso p { color: var(--texto-suave); font-size: .95rem; }
-.acceso__dato { margin-top: auto; padding-top: .5rem; font-size: .9rem; font-weight: 600; color: var(--verde); }
+.tarjeta.acceso {
+  min-height: 12rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  border-top: 4px solid var(--verde);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.tarjeta.acceso h2, .tarjeta.acceso h3 { font-size: 1.2rem; line-height: 1.25; }
+.tarjeta.acceso p { color: var(--texto-suave); font-size: .95rem; line-height: 1.55; }
+.acceso__dato { margin-top: auto; padding-top: .5rem; font-size: .9rem; font-weight: 700; color: var(--verde); }
+a.tarjeta.acceso:hover {
+  transform: translateY(-2px);
+  border-color: var(--verde);
+  box-shadow: 0 6px 16px rgba(31, 77, 58, .16);
+}
+a.tarjeta.acceso:active { transform: translateY(0); }
 
 /* Panel genérico (progreso, resultados, historial) */
 .panel {
@@ -120,21 +136,32 @@ button.tarjeta:hover, a.tarjeta:hover { border-color: var(--verde); }
 .modal {
   width: min(92vw, 520px);
   max-height: 90vh;
+  max-height: 90dvh;
   margin: auto;
   padding: 0;
   border: 0;
   border-radius: var(--radio);
   background: var(--blanco);
   color: var(--texto);
-  overflow: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .modal::backdrop { background: rgba(10, 25, 18, .6); }
+
+.modal > .foto {
+  width: 100%;
+  height: auto;
+  max-height: min(28vh, 220px);
+  max-height: min(28dvh, 220px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: var(--crema);
+}
 
 .modal__cuerpo { padding: var(--esp-2); display: flex; flex-direction: column; gap: var(--esp-1); }
 .modal__datos { display: grid; gap: .6rem; margin-block: var(--esp-1); }
 .modal__datos dt { font-weight: 700; color: var(--verde); }
 .modal__datos dd { margin: 0; }
-.modal__credito { font-size: .75rem; color: var(--texto-suave); }
 .modal__cerrar { align-self: flex-end; }
 
 /* === FORMULARIOS === */

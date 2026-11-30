@@ -4,7 +4,7 @@
    Todas las rutas son relativas.
    ========================================================== */
 
-const APP_VERSION = '1.00';
+const APP_VERSION = '1.01';
 const CACHE = 'fauna-tabasco-v' + APP_VERSION;
 
 const ARCHIVOS = [

@@ -137,5 +137,5 @@ span.carta__foto { display: flex; align-items: center; justify-content: center; 
 
 /* === MOVIMIENTO REDUCIDO === */
 @media (prefers-reduced-motion: reduce) {
-  .carta__interior, .btn { transition: none; }
+  .carta__interior, .btn, .acceso { transition: none; }
 }

@@ -53,7 +53,6 @@ export async function openFicha(id) {
     ...toTarjeta(especie),
     habitat: data.HABITATS[especie.habitat].etiqueta,
     dieta: especie.dieta,
-    datoCurioso: especie.datoCurioso,
-    credito: especie.creditoImagen
+    datoCurioso: especie.datoCurioso
   };
 }
